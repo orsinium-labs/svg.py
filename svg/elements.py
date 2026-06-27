@@ -162,6 +162,8 @@ class G(
     m.Color,
     m.Graphics,
     m.FillStroke,
+    m.FontSpecification,
+    m.TextContentElements,
 ):
     """The <g> SVG element is a container used to group other SVG elements.
 
