@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -26,7 +27,7 @@ class Filter(Element, m.FilterPrimitive):
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -82,7 +83,7 @@ class FeBlend(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -97,7 +98,7 @@ class FeColorMatrix(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     values: str | None = None
@@ -112,7 +113,7 @@ class FeComponentTransfer(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -168,7 +169,7 @@ class FeComposite(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -190,7 +191,7 @@ class FeConvolveMatrix(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -206,7 +207,7 @@ class FeDiffuseLighting(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     lighting_color: str | None = None
@@ -225,7 +226,7 @@ class FeDisplacementMap(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -240,7 +241,7 @@ class FeFlood(Element, m.FilterPrimitive):
     flood_color: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -256,7 +257,7 @@ class FeGaussianBlur(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -268,12 +269,12 @@ class FeImage(Element, m.FilterPrimitive):
     """
     element_name = "feImage"
     externalResourcesRequired: Any | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     preserveAspectRatio: PreserveAspectRatio | None = None
     href: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -286,7 +287,7 @@ class FeMerge(Element, m.FilterPrimitive):
     element_name = "feMerge"
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -311,7 +312,7 @@ class FeMorphology(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -327,7 +328,7 @@ class FeDropShadow(Element, m.FilterPrimitive):
     flood_opacity: Number | None = None
     flood_color: str | None = None
     stdDeviation: Number | tuple[Number, Number] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -341,7 +342,7 @@ class FeOffset(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -358,7 +359,7 @@ class FeSpecularLighting(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     lighting_color: str | None = None
@@ -373,7 +374,7 @@ class FeTile(Element, m.FilterPrimitive):
     in_: str | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
 
@@ -391,6 +392,6 @@ class FeTurbulence(Element, m.FilterPrimitive):
     type: Literal["fractalNoise", "turbulence"] | None = None
     color_interpolation_filters: Literal["auto", "sRGB", "linearRGB", "inherit"] | None = None
     result: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
