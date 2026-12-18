@@ -1,11 +1,9 @@
 from __future__ import annotations
-from datetime import datetime
 
 import math
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 from decimal import Decimal
-
 from typing import TYPE_CHECKING, Union
 
 

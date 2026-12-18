@@ -20,9 +20,9 @@ from ._transforms import (
     Matrix, Rotate, Scale, SkewX, SkewY, Transform, Translate,
 )
 from ._types import (
-    Length, PreserveAspectRatio, ViewBoxSpec,
-    TimeBezierPoint, SyncbaseValue, EventValue, RepeatValue, AccessKeyValue,
-    AnimationTimingEvent, Point,
+    AccessKeyValue, AnimationTimingEvent, EventValue, Length, Point,
+    PreserveAspectRatio, RepeatValue, SyncbaseValue, TimeBezierPoint,
+    ViewBoxSpec,
 )
 from .elements import (
     SVG, A, Animate, AnimateMotion, AnimateTransform, Circle, ClipPath,
@@ -31,6 +31,7 @@ from .elements import (
     Pattern, Polygon, Polyline, RadialGradient, Rect, Script, Set, Stop, Style,
     Switch, Symbol, Text, TextPath, Title, TSpan, Use, View,
 )
+
 
 SemicolonSeparatedList = list
 """

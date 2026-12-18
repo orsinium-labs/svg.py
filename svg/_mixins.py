@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import TYPE_CHECKING, Any
@@ -40,7 +41,7 @@ class Color(AttrsMixin):
 @dataclass
 class FillStroke(AttrsMixin):
     stroke: str | None = None
-    stroke_dasharray: list[Number] | Literal["none"] | Length | None = None
+    stroke_dasharray: Sequence[Number] | Literal["none"] | Length | None = None
     stroke_dashoffset: Literal["none"] | Length | Number | None = None
     stroke_opacity: Number | None = None
     stroke_width: Length | Number | None = None
@@ -116,10 +117,10 @@ class ComponentTransferFunction(AttrsMixin):
 class Animation(AttrsMixin):
     # Animation value attributes
     calcMode: Literal["discrete", "linear", "paced", "spline"] | None = None
-    values: str | list[Any] | None = None
-    keyTimes: list[Number] | None = None
-    keySplines: list[TimeBezierPoint] | None = None
-    keyPoints: list[Number] | None = None
+    values: str | Sequence[Any] | None = None
+    keyTimes: Sequence[Number] | None = None
+    keySplines: Sequence[TimeBezierPoint] | None = None
+    keyPoints: Sequence[Number] | None = None
     from_: str | None = None
     to: str | None = None
     by: str | None = None
@@ -134,9 +135,9 @@ class Animation(AttrsMixin):
 
 @dataclass
 class AnimationTiming(AttrsMixin):
-    begin: AnimationTimingEvent | list[AnimationTimingEvent] | None = None
+    begin: AnimationTimingEvent | Sequence[AnimationTimingEvent] | None = None
     dur: timedelta | Literal["media", "indefinite"] | None = None
-    end: AnimationTimingEvent | list[AnimationTimingEvent] | None = None
+    end: AnimationTimingEvent | Sequence[AnimationTimingEvent] | None = None
     min: timedelta | None = None
     max: timedelta | None = None
     restart: Literal["always", "never", "whenNotActive"] | None = None

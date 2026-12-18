@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from enum import Enum
 from typing import TYPE_CHECKING, Any, ClassVar
-from datetime import timedelta, datetime
 
 from . import _mixins as m
 from ._path import PathData
 from ._transforms import Transform
-from ._types import Length, Number, PreserveAspectRatio, ViewBoxSpec, to_clock_value, to_wallclock_sync_value, Point
+from ._types import (
+    Length, Number, Point, PreserveAspectRatio, ViewBoxSpec, to_clock_value,
+    to_wallclock_sync_value,
+)
 
 
 if TYPE_CHECKING:
@@ -38,7 +42,7 @@ class Element:
 
     element_name: ClassVar[str]
 
-    elements: list[Element] | None = None
+    elements: Sequence[Element] | None = None
     text: str | None = None
     id: str | None = None
     tabindex: int | None = None
@@ -64,7 +68,7 @@ class Element:
             return val.value
         if isinstance(val, bool):
             return str(val).lower()
-        if isinstance(val, (list, tuple)):
+        if isinstance(val, Sequence) and not isinstance(val, (str, bytes)):
             sep = " "
             # Some attributes of some animation-related elements
             # use semicolon instead of space to separate list elements.
@@ -141,7 +145,7 @@ class SVG(
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     opacity: Number | None = None
     clip_path: str | None = None
@@ -172,8 +176,8 @@ class G(
     https://developer.mozilla.org/en-US/docs/Web/SVG/Element/g
     """
     element_name = "g"
-    transform: list[Transform] | None = None
-    class_: list[str] | None = None
+    transform: Sequence[Transform] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     opacity: Number | None = None
     clip_path: str | None = None
@@ -193,8 +197,8 @@ class Defs(
     https://developer.mozilla.org/en-US/docs/Web/SVG/Element/defs
     """
     element_name = "defs"
-    transform: list[Transform] | None = None
-    class_: list[str] | None = None
+    transform: Sequence[Transform] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     pointer_events: str | None = None  # TODO
 
 
@@ -205,7 +209,7 @@ class Desc(Element, m.GraphicsElementEvents):
     https://developer.mozilla.org/en-US/docs/Web/SVG/Element/desc
     """
     element_name = "desc"
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -215,7 +219,7 @@ class Title(Element, m.GraphicsElementEvents):
     https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title
     """
     element_name = "title"
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -240,7 +244,7 @@ class Symbol(
     refY: Length | Number | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     opacity: Number | None = None
     clip_path: str | None = None
@@ -263,14 +267,14 @@ class Image(
     """
     element_name = "image"
     href: str | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     preserveAspectRatio: PreserveAspectRatio | None = None
     image_rendering: Literal["auto", "optimizeSpeed", "optimizeQuality"] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     vector_effect: Literal["none", "non-scaling-stroke", "non-scaling-size", "non-rotation", "fixed-position"] | None = None
     visibility: Literal["visible", "hidden", "inherit"] | None = None
     mask: str | None = None
@@ -286,9 +290,9 @@ class Switch(Element, m.Color, m.GraphicsElementEvents):
     """
     element_name = "switch"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     opacity: Number | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     pointer_events: str | None = None  # TODO
 
 
@@ -299,7 +303,7 @@ class Style(Element, m.GraphicsElementEvents):
     """
     element_name = "style"
     type: str | None = None
-    media: list[str] | None = None
+    media: list[str] | tuple[str, ...] | None = None
     title: str | None = None
 
 
@@ -308,7 +312,7 @@ class _FigureElement(m.Color, m.GraphicsElementEvents, m.Graphics, m.FillStroke)
     pathLength: float | None = None
     paint_order: Literal["normal", "fill", "stroke", "markers"] | None = None
     shape_rendering: Literal["auto", "optimizeSpeed", "crispEdges", "geometricPrecision", "inherit"] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     vector_effect: Literal["none", "non-scaling-stroke", "non-scaling-size", "non-rotation", "fixed-position"] | None = None
     visibility: Literal["visible", "hidden", "inherit"] | None = None
     mask: str | None = None
@@ -323,8 +327,8 @@ class Path(Element, _FigureElement):
     """
     element_name = "path"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
-    d: list[PathData] | None = None
+    transform: Sequence[Transform] | None = None
+    d: Sequence[PathData] | None = None
     marker_start: str | None = None
     marker_mid: str | None = None
     marker_end: str | None = None
@@ -343,7 +347,7 @@ class Rect(Element, _FigureElement):
     """
     element_name = "rect"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
@@ -366,7 +370,7 @@ class Circle(Element, _FigureElement):
     """
     element_name = "circle"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     cx: Length | Number | None = None
     cy: Length | Number | None = None
     r: Length | Number | None = None
@@ -382,7 +386,7 @@ class Ellipse(Element, _FigureElement):
     """
     element_name = "ellipse"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     cx: Length | Number | None = None
     cy: Length | Number | None = None
     rx: Length | Number | None = None
@@ -401,7 +405,7 @@ class Line(Element, _FigureElement):
     """
     element_name = "line"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x1: Length | Number | None = None
     y1: Length | Number | None = None
     x2: Length | Number | None = None
@@ -419,8 +423,8 @@ class Polyline(Element, _FigureElement):
     """
     element_name = "polyline"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
-    points: list[Point] | None = None
+    transform: Sequence[Transform] | None = None
+    points: Sequence[Point] | None = None
     marker_start: str | None = None
     marker_mid: str | None = None
     marker_end: str | None = None
@@ -439,8 +443,8 @@ class Polygon(Element, _FigureElement):
     """
     element_name = "polygon"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
-    points: list[Point] | None = None
+    transform: Sequence[Transform] | None = None
+    points: Sequence[Point] | None = None
     marker_start: str | None = None
     marker_mid: str | None = None
     marker_end: str | None = None
@@ -461,7 +465,7 @@ class _TextElement(
     m.FillStroke,
 ):
     paint_order: Literal["normal", "fill", "stroke", "markers"] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     vector_effect: Literal["none", "non-scaling-stroke", "non-scaling-size", "non-rotation", "fixed-position"] | None = None
     visibility: Literal["visible", "hidden", "inherit"] | None = None
     fill_opacity: Number | None = None
@@ -479,7 +483,7 @@ class Text(Element, _TextElement):
     """
     element_name = "text"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     dx: Length | Number | None = None
@@ -573,7 +577,7 @@ class Marker(Element, m.Color, m.GraphicsElementEvents, m.Graphics):
     orient: str | None = None
     opacity: Number | None = None
     clip_path: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     overflow: Literal["visible", "hidden", "scroll", "auto", "inherit"] | None = None
 
@@ -591,10 +595,10 @@ class ColorProfile(Element):
 class _Gradient:
     externalResourcesRequired: bool | None = None
     gradientUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
-    gradientTransform: list[Transform] | None = None
+    gradientTransform: Sequence[Transform] | None = None
     spreadMethod: Literal["pad", "reflect", "repeat"] | None = None
     href: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -632,7 +636,7 @@ class Stop(Element, m.GraphicsElementEvents):
     offset: Length | Number | None = None
     stop_opacity: Number | None = None
     stop_color: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
 
 
 @dataclass
@@ -645,14 +649,14 @@ class Pattern(Element, m.Color, m.GraphicsElementEvents, m.Graphics):
     viewBox: ViewBoxSpec | None = None
     preserveAspectRatio: PreserveAspectRatio | None = None
     patternUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
-    patternTransform: list[Transform] | None = None
+    patternTransform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     patternContentUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
     href: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     clip_path: str | None = None
     overflow: Literal["visible", "hidden", "scroll", "auto", "inherit"] | None = None
@@ -665,9 +669,9 @@ class ClipPath(Element, m.Color, m.Graphics):
     """
     element_name = "clipPath"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     clipPathUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     clip_path: str | None = None
 
@@ -679,14 +683,14 @@ class Mask(Element, m.Color, m.Graphics):
     """
     element_name = "mask"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     maskUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
     maskContentUnits: Literal["userSpaceOnUse", "objectBoundingBox"] | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     mask: str | None = None
     clip_path: str | None = None
 
@@ -698,10 +702,10 @@ class A(Element, m.Color, m.GraphicsElementEvents, m.Graphics):
     """
     element_name = "a"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     target: Literal["_self", "_parent", "_top", "_blank"] | None = None
     href: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     visibility: Literal["visible", "hidden", "inherit"] | None = None
     mask: str | None = None
     opacity: Number | None = None
@@ -759,7 +763,7 @@ class AnimateMotion(Element, m.Animation, m.AnimationTiming, m.GraphicsElementEv
     """
     element_name = "animateMotion"
     externalResourcesRequired: bool | None = None
-    path: list[PathData] | None = None
+    path: Sequence[PathData] | None = None
     rotate: Number | Literal["auto", "auto-reverse"] | None = None
     origin: Literal["default"] | None = None
 
@@ -810,12 +814,12 @@ class ForeignObject(Element, m.Color, m.GraphicsElementEvents, m.Graphics):
     """
     element_name = "foreignObject"
     externalResourcesRequired: bool | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
     height: Length | Number | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     vector_effect: Literal["none", "non-scaling-stroke", "non-scaling-size", "non-rotation", "fixed-position"] | None = None
     visibility: Literal["visible", "hidden", "inherit"] | None = None
     opacity: Number | None = None
@@ -829,9 +833,9 @@ class Use(Element, m.GraphicsElementEvents, m.Color, m.Graphics, m.FillStroke):
     """
     element_name = "use"
     href: str | None = None
-    class_: list[str] | None = None
+    class_: list[str] | tuple[str, ...] | None = None
     style: str | None = None
-    transform: list[Transform] | None = None
+    transform: Sequence[Transform] | None = None
     x: Length | Number | None = None
     y: Length | Number | None = None
     width: Length | Number | None = None
